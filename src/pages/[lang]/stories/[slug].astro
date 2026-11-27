@@ -1,0 +1,57 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { ui, themes, languages, langs, url, type Lang } from '../../../i18n/ui';
+import { getStories, slugOf, langOf, translationsOf } from '../../../i18n/stories';
+export async function getStaticPaths() {
+  const all = (await Promise.all(langs.map((l) => getStories(l)))).flat();
+  return all.map((story) => ({ params: { lang: langOf(story), slug: slugOf(story) }, props: { story } }));
+}
+const { story } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const d = story.data;
+const { Content } = await render(story);
+const others = await translationsOf(story);
+const alternates = Object.fromEntries(others.map((o) => [langOf(o), url(langOf(o), `stories/${slugOf(o)}`)]));
+---
+<Base lang={lang} title={d.title} description={d.summary} alternates={alternates}>
+  <article class="narrow">
+    <ul class="chips">
+      {d.themes.map((th) => <li><a href={url(lang, `themes/${th}`)}>{themes[th][lang].name}</a></li>)}
+    </ul>
+    <h1>{d.title}</h1>
+    <p class="lead">{d.summary}</p>
+    {d.sample && <p class="notice">{t.sample}</p>}
+    {d.translatedByAI && <p class="notice">{t.aiTranslated}</p>}
+    <div class="box">
+      <dl class="facts">
+        <dt>{t.narrator}</dt><dd>{d.narrator}</dd>
+        {d.source && <><dt>{t.source}</dt><dd>{d.source}</dd></>}
+        {d.heard && <><dt>{t.heard}</dt><dd>{d.heard}</dd></>}
+        <dt>{t.region}</dt><dd>{d.region}{d.place && `（${d.place}）`}</dd>
+        {d.era && <><dt>{t.era}</dt><dd>{d.era}</dd></>}
+      </dl>
+    </div>
+    <div class="story-body"><Content /></div>
+    {d.words.length > 0 && (
+      <section class="box">
+        <h2>{t.words}</h2>
+        <table class="words">
+          {d.words.map((w) => (
+            <tr><td class="term">{w.term}</td><td class="reading">{w.reading}</td><td>{w.meaning}</td></tr>
+          ))}
+        </table>
+      </section>
+    )}
+    {d.guideNotes.length > 0 && (
+      <section class="box guide">
+        <h2>{t.guideNotes}</h2>
+        <ul>{d.guideNotes.map((n) => <li>{n}</li>)}<li>{t.tellGuide}</li></ul>
+      </section>
+    )}
+    {others.length > 0 && (
+      <p class="meta">{t.otherLang}: {others.map((o) => <a href={url(langOf(o), `stories/${slugOf(o)}`)}>{languages[langOf(o)]}</a>)}</p>
+    )}
+  </article>
+</Base>

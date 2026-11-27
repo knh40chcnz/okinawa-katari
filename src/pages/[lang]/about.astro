@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ui, langPaths, type Lang } from '../../i18n/ui';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+---
+<Base lang={lang} title={t.nav.about}>
+  <div class="narrow"><h1>{t.nav.about}</h1>
+  {lang === 'ja' ? (
+    <div class="story-body">
+      <p>沖縄を訪れる人の多くは、海で写真を撮り、居酒屋で三線を聴いて帰っていきます。でも沖縄には、地元のガイドやおじいおばあしか知らない、生き物の話、自然の話、歴史の話、基地の話、うちなーぐち、暮らしの話、音楽の話がたくさんあります。</p>
+      <p>数日の旅行で、そんな話をしてくれるガイドに出会えるとは限りません。そして話せる人がいなくなれば、その知識はもう語られなくなってしまいます。</p>
+      <p>「おきなわ語り」は、<strong>誰もが素敵なローカルガイドに出会える状態</strong>をつくるための場所です。聞いた話を記録し、ガイドや沖縄が好きな人が学び、また誰かに語り継いでいけるようにします。</p>
+      <h2>語りの扱いについて</h2>
+      <ul>
+        <li>語りの権利は語り手にあります。</li>
+        <li>元の話し手のお名前は、ご本人の了解がない限り出さず、地域と世代だけを記しています。</li>
+        <li>拝所や希少な生き物の場所は、守るために大まかな位置だけを示しています。</li>
+        <li>ガイドの方がツアーで話すときは、「〇〇で聞いた話」と語り手を添えてください。</li>
+        <li>掲載内容の修正や削除のご希望は、いつでもお問い合わせください。</li>
+      </ul>
+      <h2>運営</h2>
+      <p>kanaha（個人運営）</p>
+    </div>
+  ) : (
+    <div class="story-body">
+      <p>Most visitors to Okinawa take photos at the beach, listen to sanshin at a tourist izakaya, and go home. But Okinawa holds countless stories that only local guides and elders know: about its wildlife and nature, its history, the bases, Uchinaaguchi, daily life and music.</p>
+      <p>On a short trip, you may never meet a guide who shares them. And when the people who can tell these stories are gone, the stories go with them.</p>
+      <p>Okinawa Katari exists so that <strong>everyone can meet a wonderful local guide</strong>. We record the stories we hear, so that guides and Okinawa lovers can learn them and pass them on.</p>
+      <h2>How we treat these stories</h2>
+      <ul>
+        <li>Each story belongs to its teller.</li>
+        <li>Unless they agree otherwise, original tellers are identified only by area and generation.</li>
+        <li>Sacred sites and wildlife locations are shown only approximately, to protect them.</li>
+        <li>If you share a story on a tour, please mention who told it.</li>
+        <li>Contact us at any time to correct or remove an entry.</li>
+      </ul>
+      <h2>Run by</h2>
+      <p>kanaha (independent project)</p>
+    </div>
+  )}
+  </div>
+</Base>

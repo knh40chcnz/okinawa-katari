@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import { languages, langs, ui, url, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  // 他の言語版へのリンク。未指定なら同じパスの他言語版へ。
+  alternates?: Partial<Record<Lang, string>>;
+}
+const { lang, title, description, alternates } = Astro.props;
+const t = ui[lang];
+const pageTitle = title ? `${title} | ${t.siteName}` : t.siteName;
+const rest = Astro.url.pathname.split('/').slice(2).join('/');
+const altHref = (l: Lang) => alternates?.[l] ?? `/${l}/${rest}`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description ?? t.tagline} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={altHref(l)} />)}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="logo" href={url(lang)}>{t.siteName}</a>
+        <nav>
+          <a href={url(lang, 'themes')}>{t.nav.themes}</a>
+          <a href={url(lang, 'map')}>{t.nav.map}</a>
+          <a href={url(lang, 'about')}>{t.nav.about}</a>
+        </nav>
+        <div class="lang-switch">
+          {langs.map((l) => (l === lang ? <span>{languages[l]}</span> : <a href={altHref(l)}>{languages[l]}</a>))}
+        </div>
+      </div>
+    </header>
+    <slot name="hero" />
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site">
+      <div class="wrap">
+        <p>{t.footer}</p>
+        <p>© {t.siteName}</p>
+      </div>
+    </footer>
+  </body>
+</html>

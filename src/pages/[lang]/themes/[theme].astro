@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import StoryCards from '../../../components/StoryCards.astro';
+import { themes, themeIds, langs, type Lang, type ThemeId } from '../../../i18n/ui';
+import { getStories } from '../../../i18n/stories';
+export function getStaticPaths() {
+  return langs.flatMap((lang) => themeIds.map((theme) => ({ params: { lang, theme } })));
+}
+const lang = Astro.params.lang as Lang;
+const theme = Astro.params.theme as ThemeId;
+const stories = (await getStories(lang)).filter((s) => s.data.themes.includes(theme));
+---
+<Base lang={lang} title={themes[theme][lang].name}>
+  <h1>{themes[theme][lang].name}</h1>
+  <p class="lead">{themes[theme][lang].description}</p>
+  <StoryCards lang={lang} stories={stories} />
+</Base>

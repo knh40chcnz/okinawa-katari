@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import StoryCards from '../../components/StoryCards.astro';
+import { ui, themes, themeIds, url, langPaths, type Lang } from '../../i18n/ui';
+import { getStories } from '../../i18n/stories';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const stories = await getStories(lang);
+---
+<Base lang={lang}>
+  <section class="hero" slot="hero">
+    <div class="wrap">
+      <h1>{t.tagline}</h1>
+      <p>{t.intro}</p>
+      <a class="btn" href={url(lang, 'themes')}>{t.allThemes}</a>
+      <a class="btn ghost" href={url(lang, 'map')}>{t.nav.map}</a>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 0 480 70 720 36 S 1200 10 1440 40 V70 H0Z" fill="#fbf7ef"/></svg>
+  </section>
+  <h2 style="margin-top:8px">{t.latest}</h2>
+  <StoryCards lang={lang} stories={stories.slice(0, 6)} />
+  <h2>{t.allThemes}</h2>
+  <ul class="cards theme-grid">
+    {themeIds.map((id) => (
+      <li class={`card theme-${id}`}>
+        <div class="bar"></div>
+        <a href={url(lang, `themes/${id}`)}>
+          <h3>{themes[id][lang].name}</h3>
+          <p>{themes[id][lang].description}</p>
+          <p class="meta">{t.storiesCount(stories.filter((s) => s.data.themes.includes(id)).length)}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ui, url, langPaths, type Lang } from '../../i18n/ui';
+import { getStories, slugOf } from '../../i18n/stories';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const points = (await getStories(lang))
+  .filter((s) => s.data.location)
+  .map((s) => ({ ...s.data.location!, title: s.data.title, region: s.data.region, href: url(lang, `stories/${slugOf(s)}`) }));
+---
+<Base lang={lang} title={t.nav.map}>
+  <h1>{t.nav.map}</h1>
+  <p class="lead">{t.mapIntro}</p>
+  <div id="map" data-points={JSON.stringify(points)}></div>
+</Base>
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+  const el = document.getElementById('map')!;
+  const points = JSON.parse(el.dataset.points || '[]');
+  const map = L.map(el).setView([26.5, 127.9], 9);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 15,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(map);
+  for (const p of points) {
+    L.circleMarker([p.lat, p.lng], { radius: 9, color: '#0e6e86', fillColor: '#0e6e86', fillOpacity: 0.6 })
+      .addTo(map)
+      .bindPopup(`<a href="${p.href}"><strong>${p.title}</strong></a><br>${p.region}`);
+  }
+</script>
