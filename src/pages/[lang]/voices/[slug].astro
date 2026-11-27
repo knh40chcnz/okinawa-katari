@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { ui, languages, langs, url, formatDate, type Lang } from '../../../i18n/ui';
+import { getStories, slugOf, langOf, translationsOf } from '../../../i18n/stories';
+export async function getStaticPaths() {
+  const all = (await Promise.all(langs.map((l) => getStories(l)))).flat();
+  return all.map((s) => ({ params: { lang: langOf(s), slug: slugOf(s) }, props: { entry: s } }));
+}
+const { entry } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const d = entry.data;
+const { Content } = await render(entry);
+const others = await translationsOf(entry);
+const alternates = Object.fromEntries(others.map((o) => [langOf(o), url(langOf(o), `voices/${slugOf(o)}`)]));
+---
+<Base lang={lang} title={d.title} description={d.summary} alternates={alternates}>
+  <article class="article voice-article">
+    <header class="voice-head">
+      <div class="wrap narrow">
+        <p class="kicker light"><a href={url(lang, 'voices')}>VOICES · {t.voicesTitle}</a></p>
+        <h1>{d.title}</h1>
+        <p class="dek">{d.summary}</p>
+        <p class="byline">{t.narrator} {d.narrator} · {formatDate(d.published, lang)}</p>
+      </div>
+    </header>
+    {d.cover && <figure class="hero-photo"><Image src={d.cover} alt={d.coverAlt ?? ''} widths={[800, 1400, 2000]} sizes="100vw" /></figure>}
+    <div class="wrap narrow">
+      {d.sample && <p class="notice">{t.sample}</p>}
+      {d.translatedByAI && <p class="notice">{t.aiTranslated}</p>}
+      <dl class="facts">
+        {d.source && <><dt>{t.source}</dt><dd>{d.source}</dd></>}
+        {d.heard && <><dt>{t.heard}</dt><dd>{d.heard}</dd></>}
+        <dt>{t.region}</dt><dd>{d.region}{d.place && ` · ${d.place}`}</dd>
+        {d.era && <><dt>{t.era}</dt><dd>{d.era}</dd></>}
+      </dl>
+      <div class="prose"><Content /></div>
+      {d.words.length > 0 && (
+        <section class="side-box">
+          <h2>{t.words}</h2>
+          <table class="words">
+            {d.words.map((w) => <tr><td class="term">{w.term}</td><td class="reading">{w.reading}</td><td>{w.meaning}</td></tr>)}
+          </table>
+        </section>
+      )}
+      {d.guideNotes.length > 0 && (
+        <section class="side-box guide">
+          <h2>{t.guideNotes}</h2>
+          <ul>{d.guideNotes.map((n) => <li>{n}</li>)}<li>{t.tellGuide}</li></ul>
+        </section>
+      )}
+      {others.length > 0 && <p class="meta">{t.otherLang}: {others.map((o) => <a href={url(langOf(o), `voices/${slugOf(o)}`)}>{languages[langOf(o)]}</a>)}</p>}
+    </div>
+  </article>
+</Base>

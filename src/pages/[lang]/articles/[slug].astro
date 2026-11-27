@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Card from '../../../components/Card.astro';
+import { ui, categories, languages, langs, url, formatDate, type Lang } from '../../../i18n/ui';
+import { getArticles, slugOf, langOf, translationsOf } from '../../../i18n/stories';
+export async function getStaticPaths() {
+  const all = (await Promise.all(langs.map((l) => getArticles(l)))).flat();
+  return all.map((a) => ({ params: { lang: langOf(a), slug: slugOf(a) }, props: { entry: a } }));
+}
+const { entry } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const d = entry.data;
+const { Content } = await render(entry);
+const others = await translationsOf(entry);
+const alternates = Object.fromEntries(others.map((o) => [langOf(o), url(langOf(o), `articles/${slugOf(o)}`)]));
+const related = (await getArticles(lang)).filter((a) => a.id !== entry.id).slice(0, 3);
+---
+<Base lang={lang} title={d.title} description={d.dek} alternates={alternates}>
+  <article class="article">
+    <header class="wrap narrow article-head">
+      <p class="kicker"><a href={url(lang, `category/${d.category}`)}>{categories[d.category][lang].label} · {categories[d.category][lang].name}</a></p>
+      <h1>{d.title}</h1>
+      <p class="dek">{d.dek}</p>
+      <p class="byline">{t.byline} {d.author} · {formatDate(d.published, lang)}{d.region && ` · ${d.region}`}</p>
+    </header>
+    <figure class="hero-photo">
+      <Image src={d.cover} alt={d.coverAlt} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" />
+      {d.coverCaption && <figcaption class="wrap">{d.coverCaption}</figcaption>}
+    </figure>
+    <div class="wrap narrow">
+      {d.sample && <p class="notice">{t.sample}</p>}
+      {d.translatedByAI && <p class="notice">{t.aiTranslated}</p>}
+      <div class="prose"><Content /></div>
+      {others.length > 0 && <p class="meta">{t.otherLang}: {others.map((o) => <a href={url(langOf(o), `articles/${slugOf(o)}`)}>{languages[langOf(o)]}</a>)}</p>}
+    </div>
+  </article>
+  {related.length > 0 && (
+    <section class="wrap related">
+      <h2 class="sec-title">{t.related}</h2>
+      <div class="grid">{related.map((a) => <Card lang={lang} entry={a} />)}</div>
+    </section>
+  )}
+</Base>

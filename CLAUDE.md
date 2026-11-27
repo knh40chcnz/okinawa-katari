@@ -10,9 +10,20 @@
 - 言語：`src/i18n/ui.ts` の `languages`。現在は ja / en。韓国語・中国語は後から追加予定。
 - URL は `/ja/...`、`/en/...`。
 
-## 話（語り）の追加
-- 1話 = `src/content/stories/<言語>/<話のID>.md`。同じ話の各言語版は同じファイル名にする。
-- 項目の定義は `src/content.config.ts`。
+## サイトの構成（2026-11-28 マガジン風に変更）
+- 二本立て：「読みもの」（記事、`src/content/articles/`）と「ウチナンチュに聞く」（語り、`src/content/stories/`、URLは /voices/）。
+- 記事のカテゴリ：places（旅する）/ music（聴く）/ food（食べる）/ culture（暮らす）/ nature（自然）/ history（歴史）。`src/i18n/ui.ts` の `categories`。
+- デザイン：紙のマガジン・新聞風。明朝の見出し、細い罫線、横めくりのカード列。動きは控えめ（kanaha さんの希望：おしゃれで落ち着いた雑誌、情報は詰め込みすぎない）。
+- トップの表紙記事は `featured: true` の記事（なければ最新）。
+
+## 写真
+- kanaha さんが撮った写真を使う。`src/assets/photos/` に置き、記事の `cover` から相対パスで指す（例：`../../../assets/photos/xxx.jpg`）。Astro が自動で縮小・最適化する。
+- 写真はチャットで受け取る（アップロードは `/mnt/project-files/uploads/hearth/` に入る）。
+- `sample-*.jpg` は仮の写真。本物が入ったら削除する。
+
+## 記事・話（語り）の追加
+- 記事 = `src/content/articles/<言語>/<ID>.md`、語り = `src/content/stories/<言語>/<ID>.md`。同じ話の各言語版は同じファイル名にする。
+- 項目の定義は `src/content.config.ts`。title / dek / summary に「: 」を含むときは引用符で囲む。
 - kanaha さんがチャットで話した内容を、話し言葉の雰囲気を残して日本語の記事にし、英語版を作る（`translatedByAI: true`）。
 - うちなーぐちは標準語に置き換えず、原語で残して `words` に読みと意味を載せる。
 - 再話（kanaha さんが過去に聞いた話）は `narrator` に「kanaha（〇〇で聞いた話）」、元の話し手は名前を出さず地域と世代だけを `source` に書く。

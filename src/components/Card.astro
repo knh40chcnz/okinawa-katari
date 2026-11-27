@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import { categories, ui, url, type Lang } from '../i18n/ui';
+import { slugOf, type Article, type Story } from '../i18n/stories';
+interface Props { lang: Lang; entry: Article | Story; variant?: 'page' | 'list' }
+const { lang, entry, variant = 'list' } = Astro.props;
+const isStory = entry.collection === 'stories';
+const d = entry.data as any;
+const href = url(lang, `${isStory ? 'voices' : 'articles'}/${slugOf(entry)}`);
+const label = isStory ? ui[lang].voicesTitle : categories[d.category as keyof typeof categories][lang].name;
+const text = isStory ? d.summary : d.dek;
+---
+<a class={`card card-${variant} ${isStory ? 'is-voice' : ''}`} href={href}>
+  <div class="card-photo">
+    {d.cover ? <Image src={d.cover} alt={d.coverAlt ?? ''} widths={[480, 800]} sizes="(max-width: 600px) 80vw, 360px" /> : <div class="no-photo"><span>“</span></div>}
+  </div>
+  <div class="card-body">
+    <p class="kicker">{label}</p>
+    <h3>{d.title}</h3>
+    <p class="card-text">{text}</p>
+    {d.region && <p class="card-meta">{d.region}</p>}
+  </div>
+</a>

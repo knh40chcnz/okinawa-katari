@@ -1,0 +1,28 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { ui, url, langPaths, type Lang } from '../../../i18n/ui';
+import { getStories, slugOf } from '../../../i18n/stories';
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const stories = await getStories(lang);
+---
+<Base lang={lang} title={t.voicesTitle}>
+  <section class="voices voices-page">
+    <div class="wrap">
+      <p class="kicker light">VOICES</p>
+      <h1 class="sec-title">{t.voicesTitle}</h1>
+      <p class="sec-sub">{t.voicesSub}</p>
+      <div class="voice-list">
+        {stories.map((s) => (
+          <a class="voice" href={url(lang, `voices/${slugOf(s)}`)}>
+            <p class="voice-quote">{s.data.title}</p>
+            <p class="voice-text">{s.data.summary}</p>
+            <p class="voice-who">— {s.data.source ?? s.data.narrator} · {s.data.region}</p>
+          </a>
+        ))}
+        {stories.length === 0 && <p>{t.none}</p>}
+      </div>
+    </div>
+  </section>
+</Base>

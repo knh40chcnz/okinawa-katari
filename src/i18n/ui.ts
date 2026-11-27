@@ -3,18 +3,24 @@ export const languages = { ja: '日本語', en: 'English' } as const;
 export type Lang = keyof typeof languages;
 export const langs = Object.keys(languages) as Lang[];
 
-export const themeIds = ['nature', 'history', 'bases', 'language', 'life', 'music', 'folklore'] as const;
-export type ThemeId = (typeof themeIds)[number];
+export const categoryIds = ['places', 'music', 'food', 'culture', 'nature', 'history'] as const;
+export type CategoryId = (typeof categoryIds)[number];
 
 export const ui = {
   ja: {
     siteName: 'おきなわ語り',
-    tagline: 'うちなーんちゅが語る、沖縄の暮らし・自然・歴史・言葉。',
-    intro:
-      '沖縄には、地元の人しか知らない話がたくさんあります。ここは、ローカルガイドやおじいおばあから聞いた話を記録し、次の人へ語り継ぐための場所です。',
-    nav: { home: 'トップ', themes: 'テーマ', map: '地図', about: 'このサイトについて' },
-    latest: '新しい語り',
-    allThemes: 'テーマから探す',
+    siteNameSub: 'OKINAWA KATARI',
+    tagline: '島の人が知っている沖縄を、読む。',
+    intro: '観光ガイドには載らない場所、古くから続く音、おじいおばあの記憶。うちなーんちゅが知っている沖縄を、少しずつ綴るマガジンです。',
+    nav: { read: '読みもの', voices: 'ウチナンチュに聞く', map: '地図', about: 'このサイトについて' },
+    pickTitle: 'どれを読もう？',
+    pickSub: '横にめくって、気になる一篇を。',
+    voicesTitle: 'ウチナンチュに聞く',
+    voicesSub: '地元のガイドや、おじいおばあが語ってくれた話の記録。',
+    voicesMore: '語りをすべて読む',
+    latest: '新しい記事',
+    readMore: 'もっと読む',
+    byline: '文・写真',
     narrator: '語り手',
     source: '元の話し手',
     heard: '聞いた時期・場所',
@@ -22,23 +28,30 @@ export const ui = {
     era: '時代',
     words: 'この話に出てくる言葉',
     guideNotes: 'ガイドの方へ：話すときの要点と注意',
-    aiTranslated: 'この文章はAIで翻訳しました。',
-    sample: 'これは見本の記事です。本物の話に差し替えます。',
-    otherLang: 'この話を他の言語で',
-    storiesCount: (n: number) => `${n}話`,
-    noStories: 'まだ話がありません。',
-    mapIntro: '話の舞台を地図で探せます。拝所や生き物の場所は、守るためにわざと大まかな位置にしています。',
     tellGuide: 'ツアーで話すときは、「〇〇で聞いた話」と語り手を添えてください。',
-    footer: '語りの権利は語り手にあります。転載や利用のご相談はお問い合わせください。',
+    aiTranslated: 'この文章はAIで翻訳しました。',
+    sample: 'これは見本の記事です。本物の記事に差し替えます。',
+    otherLang: 'この記事を他の言語で',
+    count: (n: number) => `${n}本`,
+    none: 'まだ記事がありません。',
+    mapIntro: '記事と語りの舞台を地図で探せます。拝所や生き物の場所は、守るためにわざと大まかな位置にしています。',
+    related: 'あわせて読みたい',
+    footer: '語りと写真の権利は語り手・撮影者にあります。転載や利用のご相談はお問い合わせください。',
   },
   en: {
     siteName: 'Okinawa Katari',
-    tagline: 'Stories of Okinawan life, nature, history and language, told by Okinawans.',
-    intro:
-      'Okinawa holds countless stories that only locals know. This site records what local guides and elders have shared, so that others can carry them on.',
-    nav: { home: 'Home', themes: 'Themes', map: 'Map', about: 'About' },
-    latest: 'Latest stories',
-    allThemes: 'Browse by theme',
+    siteNameSub: 'STORIES FROM THE ISLANDS',
+    tagline: 'Read the Okinawa that islanders know.',
+    intro: 'Places no guidebook mentions, sounds that have carried on for centuries, memories of the island’s elders. A magazine of the Okinawa that Okinawans know, written a little at a time.',
+    nav: { read: 'Read', voices: 'Voices of Okinawa', map: 'Map', about: 'About' },
+    pickTitle: 'What to read next?',
+    pickSub: 'Flip through and pick one.',
+    voicesTitle: 'Voices of Okinawa',
+    voicesSub: 'Stories shared by local guides and island elders, recorded as they told them.',
+    voicesMore: 'All voices',
+    latest: 'Latest',
+    readMore: 'More',
+    byline: 'Words & photos',
     narrator: 'Told by',
     source: 'Originally heard from',
     heard: 'When and where it was heard',
@@ -46,46 +59,42 @@ export const ui = {
     era: 'Era',
     words: 'Uchinaaguchi words in this story',
     guideNotes: 'For guides: key points and cautions',
-    aiTranslated: 'This text was translated from Japanese with AI.',
-    sample: 'This is a sample entry and will be replaced with a real story.',
-    otherLang: 'Read this story in',
-    storiesCount: (n: number) => `${n} ${n === 1 ? 'story' : 'stories'}`,
-    noStories: 'No stories yet.',
-    mapIntro:
-      'Find stories by where they took place. Sacred sites and wildlife locations are shown only approximately, to protect them.',
     tellGuide: 'When you share a story on a tour, please mention who told it.',
-    footer: 'Each story belongs to its teller. Please contact us before reusing it.',
+    aiTranslated: 'This text was translated from Japanese with AI.',
+    sample: 'This is a sample entry and will be replaced with a real one.',
+    otherLang: 'Read this in',
+    count: (n: number) => `${n}`,
+    none: 'Nothing here yet.',
+    mapIntro: 'Find articles and stories by where they took place. Sacred sites and wildlife locations are shown only approximately, to protect them.',
+    related: 'Read next',
+    footer: 'Stories and photos belong to their tellers and photographers. Please contact us before reusing them.',
   },
 } as const;
 
-export const themes: Record<ThemeId, Record<Lang, { name: string; description: string }>> = {
-  nature: {
-    ja: { name: '生き物・自然', description: '海、森、植物、薬草、天気や季節の読み方' },
-    en: { name: 'Nature & Wildlife', description: 'Sea, forest, plants, medicinal herbs, reading the weather and seasons' },
-  },
-  history: {
-    ja: { name: '歴史', description: '琉球王国、沖縄戦、戦後、本土復帰' },
-    en: { name: 'History', description: 'The Ryukyu Kingdom, the Battle of Okinawa, the postwar years, reversion' },
-  },
-  bases: {
-    ja: { name: '基地と暮らし', description: '基地のそばで生きてきた人たちの話' },
-    en: { name: 'Bases & Life', description: 'Lives lived alongside the military bases' },
-  },
-  language: {
-    ja: { name: 'うちなーぐち', description: '島の言葉と、地域ごとの言い回し' },
-    en: { name: 'Uchinaaguchi', description: 'The island language and its local expressions' },
-  },
-  life: {
-    ja: { name: '暮らし', description: '食、仕事、年中行事、模合、家と集落' },
-    en: { name: 'Daily Life', description: 'Food, work, yearly events, moai, homes and villages' },
+export const categories: Record<CategoryId, Record<Lang, { name: string; label: string; description: string }>> = {
+  places: {
+    ja: { name: '旅する', label: 'PLACES', description: 'ちょっとマイナーな、次に訪れたい場所' },
+    en: { name: 'Places', label: 'PLACES', description: 'Lesser-known places to visit next' },
   },
   music: {
-    ja: { name: '音楽・芸能', description: '三線、民謡、エイサー、踊り' },
-    en: { name: 'Music & Performing Arts', description: 'Sanshin, folk songs, eisa, dance' },
+    ja: { name: '聴く', label: 'MUSIC', description: '古典音楽、民謡、三線、エイサー' },
+    en: { name: 'Music', label: 'MUSIC', description: 'Classical music, folk songs, sanshin, eisa' },
   },
-  folklore: {
-    ja: { name: '言い伝え・信仰', description: '御嶽、ユタ、キジムナー、しきたり' },
-    en: { name: 'Folklore & Beliefs', description: 'Utaki, yuta, kijimuna, customs' },
+  food: {
+    ja: { name: '食べる', label: 'FOOD', description: '家庭の味、市場、季節の食' },
+    en: { name: 'Food', label: 'FOOD', description: 'Home cooking, markets, seasonal food' },
+  },
+  culture: {
+    ja: { name: '暮らす', label: 'CULTURE', description: '言葉、行事、しきたり、信仰' },
+    en: { name: 'Culture', label: 'CULTURE', description: 'Language, festivals, customs, beliefs' },
+  },
+  nature: {
+    ja: { name: '自然', label: 'NATURE', description: '海、森、生き物、季節の読み方' },
+    en: { name: 'Nature', label: 'NATURE', description: 'Sea, forest, wildlife, reading the seasons' },
+  },
+  history: {
+    ja: { name: '歴史', label: 'HISTORY', description: '琉球、沖縄戦、戦後、基地と暮らし' },
+    en: { name: 'History', label: 'HISTORY', description: 'Ryukyu, the war, the postwar years, life with the bases' },
   },
 };
 
@@ -95,4 +104,10 @@ export function langPaths() {
 
 export function url(lang: Lang, path = '') {
   return `/${lang}/${path}`.replace(/\/+$/, '') + '/';
+}
+
+export function formatDate(d: Date, lang: Lang) {
+  return lang === 'ja'
+    ? `${d.getUTCFullYear()}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${String(d.getUTCDate()).padStart(2, '0')}`
+    : d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 }

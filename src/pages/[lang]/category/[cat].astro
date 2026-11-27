@@ -1,0 +1,29 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Card from '../../../components/Card.astro';
+import { ui, categories, categoryIds, langs, url, type Lang, type CategoryId } from '../../../i18n/ui';
+import { getArticles, getStories } from '../../../i18n/stories';
+export function getStaticPaths() {
+  return langs.flatMap((lang) => categoryIds.map((cat) => ({ params: { lang, cat } })));
+}
+const lang = Astro.params.lang as Lang;
+const cat = Astro.params.cat as CategoryId;
+const t = ui[lang];
+const entries = [...(await getArticles(lang)), ...(await getStories(lang))]
+  .filter((e) => e.data.category === cat)
+  .sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+---
+<Base lang={lang} title={categories[cat][lang].name}>
+  <section class="wrap page-head">
+    <p class="kicker">{categories[cat][lang].label}</p>
+    <h1>{categories[cat][lang].name}</h1>
+    <p class="dek">{categories[cat][lang].description}</p>
+    <nav class="cat-tabs">
+      {categoryIds.map((c) => <a class={c === cat ? 'on' : ''} href={url(lang, `category/${c}`)}>{categories[c][lang].name}</a>)}
+    </nav>
+  </section>
+  <section class="wrap grid">
+    {entries.map((e) => <Card lang={lang} entry={e} />)}
+    {entries.length === 0 && <p class="muted">{t.none}</p>}
+  </section>
+</Base>

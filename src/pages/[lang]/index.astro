@@ -1,36 +1,74 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import StoryCards from '../../components/StoryCards.astro';
-import { ui, themes, themeIds, url, langPaths, type Lang } from '../../i18n/ui';
-import { getStories } from '../../i18n/stories';
+import Card from '../../components/Card.astro';
+import FlipRow from '../../components/FlipRow.astro';
+import { ui, categories, categoryIds, url, langPaths, formatDate, type Lang } from '../../i18n/ui';
+import { getArticles, getStories, slugOf } from '../../i18n/stories';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
+const articles = await getArticles(lang);
 const stories = await getStories(lang);
+const cover = articles.find((a) => a.data.featured) ?? articles[0];
+const mixed = [...articles.filter((a) => a !== cover), ...stories].sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
 ---
 <Base lang={lang}>
-  <section class="hero" slot="hero">
-    <div class="wrap">
-      <h1>{t.tagline}</h1>
-      <p>{t.intro}</p>
-      <a class="btn" href={url(lang, 'themes')}>{t.allThemes}</a>
-      <a class="btn ghost" href={url(lang, 'map')}>{t.nav.map}</a>
-    </div>
-    <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 0 480 70 720 36 S 1200 10 1440 40 V70 H0Z" fill="#fbf7ef"/></svg>
+  {cover && (
+    <section class="cover wrap reveal">
+      <a class="cover-photo" href={url(lang, `articles/${slugOf(cover)}`)}>
+        <Image src={cover.data.cover} alt={cover.data.coverAlt} widths={[800, 1400]} sizes="(max-width: 860px) 100vw, 640px" loading="eager" />
+      </a>
+      <div class="cover-text">
+        <p class="kicker">{categories[cover.data.category][lang].label} · {categories[cover.data.category][lang].name}</p>
+        <h1><a href={url(lang, `articles/${slugOf(cover)}`)}>{cover.data.title}</a></h1>
+        <p class="dek">{cover.data.dek}</p>
+        <p class="byline">{t.byline} {cover.data.author} · {formatDate(cover.data.published, lang)}</p>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap intro reveal">
+    <p class="intro-tagline">{t.tagline}</p>
+    <p>{t.intro}</p>
   </section>
-  <h2 style="margin-top:8px">{t.latest}</h2>
-  <StoryCards lang={lang} stories={stories.slice(0, 6)} />
-  <h2>{t.allThemes}</h2>
-  <ul class="cards theme-grid">
-    {themeIds.map((id) => (
-      <li class={`card theme-${id}`}>
-        <div class="bar"></div>
-        <a href={url(lang, `themes/${id}`)}>
-          <h3>{themes[id][lang].name}</h3>
-          <p>{themes[id][lang].description}</p>
-          <p class="meta">{t.storiesCount(stories.filter((s) => s.data.themes.includes(id)).length)}</p>
-        </a>
-      </li>
-    ))}
-  </ul>
+
+  <FlipRow lang={lang} entries={mixed} title={t.pickTitle} sub={t.pickSub} />
+
+  <section class="voices reveal">
+    <div class="wrap">
+      <p class="kicker light">VOICES</p>
+      <h2 class="sec-title">{t.voicesTitle}</h2>
+      <p class="sec-sub">{t.voicesSub}</p>
+      <div class="voice-list">
+        {stories.slice(0, 3).map((s) => (
+          <a class="voice" href={url(lang, `voices/${slugOf(s)}`)}>
+            <p class="voice-quote">{s.data.title}</p>
+            <p class="voice-who">— {s.data.source ?? s.data.narrator} · {s.data.region}</p>
+          </a>
+        ))}
+      </div>
+      <a class="more light" href={url(lang, 'voices')}>{t.voicesMore} →</a>
+    </div>
+  </section>
+
+  <section class="wrap sections reveal">
+    <h2 class="sec-title">{t.nav.read}</h2>
+    <div class="paper-cols">
+      {categoryIds.map((c) => {
+        const list = articles.filter((a) => a.data.category === c);
+        return (
+          <div class="paper-col">
+            <p class="kicker">{categories[c][lang].label}</p>
+            <h3><a href={url(lang, `category/${c}`)}>{categories[c][lang].name}</a></h3>
+            <p class="col-desc">{categories[c][lang].description}</p>
+            <ul>
+              {list.slice(0, 3).map((a) => <li><a href={url(lang, `articles/${slugOf(a)}`)}>{a.data.title}</a></li>)}
+              {list.length === 0 && <li class="muted">{t.none}</li>}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  </section>
 </Base>

@@ -1,0 +1,30 @@
+---
+import Card from './Card.astro';
+import type { Lang } from '../i18n/ui';
+import type { Article, Story } from '../i18n/stories';
+interface Props { lang: Lang; entries: (Article | Story)[]; title: string; sub?: string }
+const { lang, entries, title, sub } = Astro.props;
+---
+<section class="flip reveal">
+  <div class="wrap flip-head">
+    <div>
+      <h2 class="sec-title">{title}</h2>
+      {sub && <p class="sec-sub">{sub}</p>}
+    </div>
+    <div class="flip-ctrl">
+      <button type="button" class="flip-prev" aria-label="prev">←</button>
+      <button type="button" class="flip-next" aria-label="next">→</button>
+    </div>
+  </div>
+  <div class="flip-track">
+    {entries.map((e) => <Card lang={lang} entry={e} variant="page" />)}
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('.flip').forEach((flip) => {
+    const track = flip.querySelector<HTMLElement>('.flip-track')!;
+    const step = () => (track.querySelector<HTMLElement>('.card')?.offsetWidth ?? 300) + 24;
+    flip.querySelector('.flip-prev')?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    flip.querySelector('.flip-next')?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  });
+</script>
