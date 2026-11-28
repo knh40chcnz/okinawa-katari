@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import FlipRow from '../../components/FlipRow.astro';
 import ArticleList from '../../components/ArticleList.astro';
 import { ui, categories, categoryIds, url, langPaths, formatDate, type Lang } from '../../i18n/ui';
 import { getArticles, getStories, slugOf } from '../../i18n/stories';
@@ -12,7 +11,6 @@ const articles = await getArticles(lang);
 const stories = await getStories(lang);
 const featured = articles.filter((a) => a.data.featured);
 const covers = (featured.length ? featured : articles).slice(0, 3);
-const mixed = [...articles.filter((a) => !covers.includes(a)), ...stories].sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
 ---
 <Base lang={lang}>
   {covers.length > 0 && (
@@ -43,8 +41,14 @@ const mixed = [...articles.filter((a) => !covers.includes(a)), ...stories].sort(
     {t.intro.split('|').map((line) => <p>{line}</p>)}
   </section>
 
-  <FlipRow lang={lang} entries={mixed} />
 
+  <section class="sections" id="articles">
+    <div class="sec-head wrap">
+      <p class="kicker">ARTICLES</p>
+      <h2 class="sec-title">{t.nav.read}</h2>
+    </div>
+    <ArticleList lang={lang} articles={articles} />
+  </section>
   <section class="voices reveal">
     <div class="wrap">
       <p class="kicker light">VOICES</p>
@@ -62,13 +66,6 @@ const mixed = [...articles.filter((a) => !covers.includes(a)), ...stories].sort(
     </div>
   </section>
 
-  <section class="wrap sections reveal" id="articles">
-    <div class="sec-head">
-      <p class="kicker">ARTICLES</p>
-      <h2 class="sec-title">{t.nav.read}</h2>
-    </div>
-    <ArticleList lang={lang} articles={articles} />
-  </section>
 </Base>
 
 <script>

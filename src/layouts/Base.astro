@@ -29,46 +29,59 @@ const latestHref = latest && url(lang, `${latest.collection === 'stories' ? 'voi
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DM+Serif+Display:ital@0;1&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        {Array.from({ length: 8 }).map(() => <span>{t.marquee}</span>)}
+      </div>
+    </div>
     <header class="masthead">
-      <div class="wrap mast-row">
+      <div class="mast-row wrap">
+        {latest ? (
+          <a class="latest" href={latestHref}><span class="pill">{formatDate(latest.data.published, lang)}</span><span class="latest-title">{latest.data.title}</span></a>
+        ) : <span />}
+        <button type="button" class="menu-btn pill" aria-controls="site-nav" aria-expanded="false">MENU</button>
+      </div>
+      <nav class="menu-panel" id="site-nav">
+        <a href={url(lang)}>{lang === 'ja' ? 'トップ' : 'Home'}</a>
+        <a href={url(lang, 'voices')}>{t.nav.voices}</a>
+        <a href={url(lang, 'articles')}>{t.nav.read}</a>
+        <a href={url(lang, 'places')}>{t.nav.places}</a>
+        <a href={url(lang, 'about')}>{t.nav.about}</a>
+        <span class="lang-switch">
+          {langs.map((l) => (l === lang ? <b>{languages[l]}</b> : <a href={altHref(l)}>{languages[l]}</a>))}
+        </span>
+      </nav>
+      <div class="logo-row wrap">
         <a class="logo" href={url(lang)}>
-          <span class="logo-main">{t.siteName}</span>
           <span class="logo-sub">{t.siteNameSub}</span>
+          <span class="logo-main">{t.siteName}</span>
         </a>
-        <nav class="mast-nav" id="site-nav">
+        <nav class="quick-nav">
           <a href={url(lang, 'voices')}>{t.nav.voices}</a>
           <a href={url(lang, 'articles')}>{t.nav.read}</a>
           <a href={url(lang, 'places')}>{t.nav.places}</a>
           <a href={url(lang, 'about')}>{t.nav.about}</a>
-          <span class="lang-switch">
-            {langs.map((l) => (l === lang ? <b>{languages[l]}</b> : <a href={altHref(l)}>{languages[l]}</a>))}
-          </span>
         </nav>
-        <button type="button" class="menu-btn" aria-controls="site-nav" aria-expanded="false">MENU</button>
       </div>
-      {latest && (
-        <div class="ticker">
-          <div class="wrap"><span class="ticker-label">NEW</span><span class="ticker-date">{formatDate(latest.data.published, lang)}</span><a href={latestHref}>{latest.data.title}</a></div>
-        </div>
-      )}
     </header>
     <main>
       <slot />
     </main>
     <footer class="site">
+      <p class="foot-big" aria-hidden="true">{t.siteName} {t.siteName}</p>
       <div class="wrap">
-        <p class="foot-logo">{t.siteName}</p>
+        <p class="foot-desc">{t.intro.replace('|', '')}</p>
         <nav>
           <a href={url(lang, 'voices')}>{t.nav.voices}</a>
           <a href={url(lang, 'articles')}>{t.nav.read}</a>
           <a href={url(lang, 'places')}>{t.nav.places}</a>
           <a href={url(lang, 'about')}>{t.nav.about}</a>
         </nav>
-        <p>{t.footer}</p>
+        <p class="foot-note">{t.footer}</p>
       </div>
     </footer>
     <script>
