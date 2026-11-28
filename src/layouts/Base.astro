@@ -21,7 +21,7 @@ const today = formatDate(new Date(), lang);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    <meta name="description" content={description ?? t.intro} />
+    <meta name="description" content={description ?? t.intro.replace('|', ' ')} />
     {langs.map((l) => <link rel="alternate" hreflang={l} href={altHref(l)} />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,9 +43,9 @@ const today = formatDate(new Date(), lang);
           <span class="logo-sub">{t.siteNameSub}</span>
         </a>
         <nav class="mast-nav">
-          <a href={url(lang, 'articles')}>{t.nav.read}</a>
           <a href={url(lang, 'voices')}>{t.nav.voices}</a>
-          <a href={url(lang, 'map')}>{t.nav.map}</a>
+          <a href={url(lang, 'articles')}>{t.nav.read}</a>
+          <a href={url(lang, 'places')}>{t.nav.places}</a>
           <a href={url(lang, 'about')}>{t.nav.about}</a>
         </nav>
       </div>
@@ -57,9 +57,9 @@ const today = formatDate(new Date(), lang);
       <div class="wrap">
         <p class="foot-logo">{t.siteName}</p>
         <nav>
-          <a href={url(lang, 'articles')}>{t.nav.read}</a>
           <a href={url(lang, 'voices')}>{t.nav.voices}</a>
-          <a href={url(lang, 'map')}>{t.nav.map}</a>
+          <a href={url(lang, 'articles')}>{t.nav.read}</a>
+          <a href={url(lang, 'places')}>{t.nav.places}</a>
           <a href={url(lang, 'about')}>{t.nav.about}</a>
         </nav>
         <p>{t.footer}</p>

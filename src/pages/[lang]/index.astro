@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Card from '../../components/Card.astro';
 import FlipRow from '../../components/FlipRow.astro';
 import { ui, categories, categoryIds, url, langPaths, formatDate, type Lang } from '../../i18n/ui';
 import { getArticles, getStories, slugOf } from '../../i18n/stories';
@@ -10,30 +9,40 @@ const lang = Astro.params.lang as Lang;
 const t = ui[lang];
 const articles = await getArticles(lang);
 const stories = await getStories(lang);
-const cover = articles.find((a) => a.data.featured) ?? articles[0];
-const mixed = [...articles.filter((a) => a !== cover), ...stories].sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+const featured = articles.filter((a) => a.data.featured);
+const covers = (featured.length ? featured : articles).slice(0, 3);
+const mixed = [...articles.filter((a) => !covers.includes(a)), ...stories].sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
 ---
 <Base lang={lang}>
-  {cover && (
-    <section class="cover wrap reveal">
-      <a class="cover-photo" href={url(lang, `articles/${slugOf(cover)}`)}>
-        <Image src={cover.data.cover} alt={cover.data.coverAlt} widths={[800, 1400]} sizes="(max-width: 860px) 100vw, 640px" loading="eager" />
-      </a>
-      <div class="cover-text">
-        <p class="kicker">{categories[cover.data.category][lang].label} · {categories[cover.data.category][lang].name}</p>
-        <h1><a href={url(lang, `articles/${slugOf(cover)}`)}>{cover.data.title}</a></h1>
-        <p class="dek">{cover.data.dek}</p>
-        <p class="byline">{t.byline} {cover.data.author} · {formatDate(cover.data.published, lang)}</p>
-      </div>
+  {covers.length > 0 && (
+    <section class="covers wrap" data-carousel>
+      {covers.map((c, i) => (
+        <article class={`cover ${i === 0 ? 'active' : ''}`} aria-hidden={i === 0 ? 'false' : 'true'}>
+          <a class="cover-photo" href={url(lang, `articles/${slugOf(c)}`)} tabindex={i === 0 ? 0 : -1}>
+            <Image src={c.data.cover} alt={c.data.coverAlt} widths={[800, 1400]} sizes="(max-width: 860px) 100vw, 640px" loading={i === 0 ? 'eager' : 'lazy'} />
+          </a>
+          <div class="cover-text">
+            <p class="kicker">{categories[c.data.category][lang].label} · {categories[c.data.category][lang].name}</p>
+            <h2 class="cover-title"><a href={url(lang, `articles/${slugOf(c)}`)} tabindex={i === 0 ? 0 : -1}>{c.data.title}</a></h2>
+            <p class="dek">{c.data.dek}</p>
+            <p class="byline">{t.byline} {c.data.author} · {formatDate(c.data.published, lang)}</p>
+          </div>
+        </article>
+      ))}
+      {covers.length > 1 && (
+        <div class="cover-dots">
+          {covers.map((c, i) => <button type="button" class={i === 0 ? 'on' : ''} aria-label={c.data.title} data-i={i}></button>)}
+        </div>
+      )}
     </section>
   )}
 
   <section class="wrap intro reveal">
-    <p class="intro-tagline">{t.tagline}</p>
-    <p>{t.intro}</p>
+    <h1 class="intro-tagline">{t.tagline}</h1>
+    {t.intro.split('|').map((line) => <p>{line}</p>)}
   </section>
 
-  <FlipRow lang={lang} entries={mixed} title={t.pickTitle} sub={t.pickSub} />
+  <FlipRow lang={lang} entries={mixed} />
 
   <section class="voices reveal">
     <div class="wrap">
@@ -53,6 +62,7 @@ const mixed = [...articles.filter((a) => a !== cover), ...stories].sort((a, b) =
   </section>
 
   <section class="wrap sections reveal">
+    <p class="kicker">ARTICLES</p>
     <h2 class="sec-title">{t.nav.read}</h2>
     <div class="paper-cols">
       {categoryIds.map((c) => {
@@ -72,3 +82,29 @@ const mixed = [...articles.filter((a) => a !== cover), ...stories].sort((a, b) =
     </div>
   </section>
 </Base>
+
+<script>
+  // 表紙の記事を数秒ごとに切り替える（動きを減らす設定の人には自動で切り替えない）
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((box) => {
+    const slides = [...box.querySelectorAll<HTMLElement>('.cover')];
+    const dots = [...box.querySelectorAll<HTMLButtonElement>('.cover-dots button')];
+    if (slides.length < 2) return;
+    let i = 0;
+    const show = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        s.classList.toggle('active', k === i);
+        s.setAttribute('aria-hidden', String(k !== i));
+        s.querySelectorAll('a').forEach((a) => (a.tabIndex = k === i ? 0 : -1));
+      });
+      dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    };
+    dots.forEach((d, k) => d.addEventListener('click', () => { show(k); restart(); }));
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer: number | undefined;
+    const restart = () => { clearInterval(timer); if (!still) timer = window.setInterval(() => show(i + 1), 6500); };
+    box.addEventListener('mouseenter', () => clearInterval(timer));
+    box.addEventListener('mouseleave', restart);
+    restart();
+  });
+</script>

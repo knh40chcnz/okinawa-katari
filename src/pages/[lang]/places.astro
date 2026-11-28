@@ -1,35 +1,41 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
 import { ui, url, langPaths, type Lang } from '../../i18n/ui';
-import { getStories, getArticles, slugOf } from '../../i18n/stories';
+import { getArticles, slugOf } from '../../i18n/stories';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = ui[lang];
-const points = [
-  ...(await getArticles(lang)).filter((a) => a.data.location).map((a) => ({ ...a.data.location!, title: a.data.title, region: a.data.region ?? '', href: url(lang, `articles/${slugOf(a)}`) })),
-  ...(await getStories(lang)).filter((s) => s.data.location).map((s) => ({ ...s.data.location!, title: s.data.title, region: s.data.region, href: url(lang, `voices/${slugOf(s)}`) })),
-];
+// 「旅する」カテゴリの記事を地図と一覧で見せる
+const places = (await getArticles(lang)).filter((a) => a.data.category === 'places');
+const points = places
+  .filter((a) => a.data.location)
+  .map((a) => ({ ...a.data.location!, title: a.data.title, region: a.data.region ?? '', href: url(lang, `articles/${slugOf(a)}`) }));
 ---
-<Base lang={lang} title={t.nav.map}>
+<Base lang={lang} title={t.nav.places}>
   <section class="wrap page-head">
-    <p class="kicker">MAP</p>
-    <h1>{t.nav.map}</h1>
+    <p class="kicker">PLACES TO GO NEXT</p>
+    <h1>{t.nav.places}</h1>
     <p class="dek">{t.mapIntro}</p>
   </section>
   <div class="wrap"><div id="map" data-points={JSON.stringify(points)}></div></div>
+  <section class="wrap grid">
+    {places.map((a) => <Card lang={lang} entry={a} />)}
+    {places.length === 0 && <p class="muted">{t.none}</p>}
+  </section>
 </Base>
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
   const el = document.getElementById('map')!;
   const points = JSON.parse(el.dataset.points || '[]');
-  const map = L.map(el).setView([26.5, 127.9], 9);
+  const map = L.map(el, { scrollWheelZoom: false }).setView([26.5, 127.9], 9);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 15,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(map);
   for (const p of points) {
-    L.circleMarker([p.lat, p.lng], { radius: 9, color: '#b8432b', fillColor: '#b8432b', fillOpacity: 0.6 })
+    L.circleMarker([p.lat, p.lng], { radius: 9, color: '#b8432b', fillColor: '#b8432b', fillOpacity: 0.7 })
       .addTo(map)
       .bindPopup(`<a href="${p.href}"><strong>${p.title}</strong></a><br>${p.region}`);
   }

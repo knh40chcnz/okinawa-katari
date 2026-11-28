@@ -1,4 +1,4 @@
-# おきなわ語り（okinawa-katari）
+# わったーのうちなー（okinawa-katari）
 
 沖縄のローカルガイドやおじいおばあから聞いた話を記録し、語り継ぐための多言語サイト。
 運営は kanaha さん一人（コードは書かない）。Claude が記事化・翻訳・公開を担当する。
@@ -11,7 +11,7 @@
 - URL は `/ja/...`、`/en/...`。
 
 ## サイトの構成（2026-11-28 マガジン風に変更）
-- 二本立て：「読みもの」（記事、`src/content/articles/`）と「ウチナンチュに聞く」（語り、`src/content/stories/`、URLは /voices/）。
+- 二本立て：「読みもの」（記事、`src/content/articles/`）と「うちなんちゅから学ぶ」（語り、`src/content/stories/`、URLは /voices/）。メニューは「うちなんちゅから学ぶ／記事／次に行きたい場所（places カテゴリを地図で、/places/）／About us」。
 - 記事のカテゴリ：places（旅する）/ music（聴く）/ food（食べる）/ culture（暮らす）/ nature（自然）/ history（歴史）。`src/i18n/ui.ts` の `categories`。
 - デザイン：紙のマガジン・新聞風。明朝の見出し、細い罫線、横めくりのカード列。動きは控えめ（kanaha さんの希望：おしゃれで落ち着いた雑誌、情報は詰め込みすぎない）。
 - トップの表紙記事は `featured: true` の記事（なければ最新）。

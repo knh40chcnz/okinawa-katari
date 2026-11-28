@@ -7,6 +7,7 @@ coverAlt: 見本の写真
 coverCaption: 写真：kanaha（見本）
 region: 本島北部
 featured: true
+location: { lat: 26.69, lng: 127.93 }
 sample: true
 published: 2026-11-28
 ---

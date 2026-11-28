@@ -6,7 +6,7 @@ cover: ../../../assets/photos/sample-sanshin.jpg
 coverAlt: Sample photo
 coverCaption: 'Photo: kanaha (sample)'
 region: 那覇
-featured: false
+featured: true
 translatedByAI: true
 sample: true
 published: 2026-11-27

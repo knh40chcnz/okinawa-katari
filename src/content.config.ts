@@ -27,7 +27,7 @@ const articles = defineCollection({
     }),
 });
 
-// ウチナンチュに聞く（語り）。一人の語りを記録したもの。
+// うちなんちゅから学ぶ（語り）。一人の語りを記録したもの。
 const stories = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/stories' }),
   schema: ({ image }) =>

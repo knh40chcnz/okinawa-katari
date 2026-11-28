@@ -7,6 +7,7 @@ coverAlt: Sample photo
 coverCaption: 'Photo: kanaha (sample)'
 region: 本島北部
 featured: true
+location: { lat: 26.69, lng: 127.93 }
 translatedByAI: true
 sample: true
 published: 2026-11-28

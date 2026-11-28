@@ -2,13 +2,13 @@
 import Card from './Card.astro';
 import type { Lang } from '../i18n/ui';
 import type { Article, Story } from '../i18n/stories';
-interface Props { lang: Lang; entries: (Article | Story)[]; title: string; sub?: string }
+interface Props { lang: Lang; entries: (Article | Story)[]; title?: string; sub?: string }
 const { lang, entries, title, sub } = Astro.props;
 ---
 <section class="flip reveal">
   <div class="wrap flip-head">
     <div>
-      <h2 class="sec-title">{title}</h2>
+      {title && <h2 class="sec-title">{title}</h2>}
       {sub && <p class="sec-sub">{sub}</p>}
     </div>
     <div class="flip-ctrl">

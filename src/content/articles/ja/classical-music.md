@@ -6,7 +6,7 @@ cover: ../../../assets/photos/sample-sanshin.jpg
 coverAlt: 見本の写真
 coverCaption: 写真：kanaha（見本）
 region: 那覇
-featured: false
+featured: true
 sample: true
 published: 2026-11-27
 ---
