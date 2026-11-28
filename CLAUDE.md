@@ -19,7 +19,7 @@
 ## 写真
 - kanaha さんが撮った写真を使う。`src/assets/photos/` に置き、記事の `cover` から相対パスで指す（例：`../../../assets/photos/xxx.jpg`）。Astro が自動で縮小・最適化する。
 - 写真はチャットで受け取る（アップロードは `/mnt/project-files/uploads/hearth/` に入る）。
-- `sample-*.jpg` は仮の写真。本物が入ったら削除する。
+- kanaha さんから受け取った写真（HEIC）は JPG に変換して `/mnt/project-files/photos-jpg/` に保存済み（2026-11-28、79枚）。撮影場所は未確認なので、記事に使うときは場所を kanaha さんに確認する。
 
 ## 記事・話（語り）の追加
 - 記事 = `src/content/articles/<言語>/<ID>.md`、語り = `src/content/stories/<言語>/<ID>.md`。同じ話の各言語版は同じファイル名にする。
