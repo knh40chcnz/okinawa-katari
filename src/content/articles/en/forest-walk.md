@@ -2,9 +2,9 @@
 title: "(Sample) Listening to the forest"
 dek: "What a guide points out on a walk through the Yanbaru forest. A sample nature article."
 category: nature
-cover: ../../../assets/photos/sample-forest.jpg
-coverAlt: Sample photo
-coverCaption: 'Photo: kanaha (sample)'
+cover: ../../../assets/photos/waterfall.jpg
+coverAlt: Okinawan landscape (photo by kanaha)
+coverCaption: "Photo: kanaha"
 region: 本島北部
 featured: false
 translatedByAI: true

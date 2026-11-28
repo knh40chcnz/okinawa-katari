@@ -2,8 +2,8 @@
 title: "(Sample) The sea is just like a field"
 summary: "A sample of a story heard from an elder about life with the sea. It will be replaced with a real one."
 category: nature
-cover: ../../../assets/photos/sample-elder.jpg
-coverAlt: Sample photo
+cover: ../../../assets/photos/sunset-reflection.jpg
+coverAlt: Okinawan landscape (photo by kanaha)
 region: Motobu
 narrator: kanaha (heard in Motobu)
 source: A man in his 80s from Motobu

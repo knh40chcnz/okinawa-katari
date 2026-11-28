@@ -34,17 +34,33 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; letter-spacing: 0.03em
 .js .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
 
-/* masthead：新聞の題字のように */
-.masthead { border-bottom: 1px solid var(--rule); }
-.mast-top { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); padding: 10px 0 0; letter-spacing: 0.06em; }
-.lang-switch a, .lang-switch b { margin-left: 12px; text-decoration: none; }
-.lang-switch b { color: var(--ink); font-weight: 500; border-bottom: 1px solid var(--ink); }
-.logo { display: block; text-align: center; text-decoration: none; padding: 14px 0 12px; }
-.logo-main { display: block; font-family: var(--serif); font-weight: 800; font-size: clamp(1.9rem, 5vw, 3.2rem); letter-spacing: 0.12em; line-height: 1.2; }
-.logo-sub { display: block; font-family: var(--latin); font-size: 0.85rem; letter-spacing: 0.6em; color: var(--muted); margin-top: 4px; }
-.mast-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 34px; border-top: 3px double var(--rule); padding: 10px 0; font-size: 0.9rem; letter-spacing: 0.1em; }
+/* ヘッダー：ロゴ左、メニュー右。スマホは MENU ボタン */
+.masthead { position: sticky; top: 0; z-index: 1000; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.mast-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; display: flex; flex-direction: column; line-height: 1.2; }
+.logo-main { font-family: var(--serif); font-weight: 800; font-size: clamp(1.35rem, 2.4vw, 1.75rem); letter-spacing: 0.1em; }
+.logo-sub { font-family: var(--latin); font-size: 0.7rem; letter-spacing: 0.45em; color: var(--muted); margin-top: 2px; }
+.mast-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 28px; font-size: 0.9rem; letter-spacing: 0.08em; }
 .mast-nav a { text-decoration: none; }
 .mast-nav a:hover { color: var(--accent); }
+.lang-switch { font-size: 0.78rem; color: var(--muted); padding-left: 20px; border-left: 1px solid var(--rule-soft); }
+.lang-switch a, .lang-switch b { margin-left: 10px; text-decoration: none; }
+.lang-switch > :first-child { margin-left: 0; }
+.lang-switch b { color: var(--ink); font-weight: 500; border-bottom: 1px solid var(--ink); }
+.menu-btn { display: none; font-family: var(--latin); font-weight: 600; letter-spacing: 0.2em; font-size: 0.85rem; background: none; border: 1px solid var(--ink); padding: 6px 12px; cursor: pointer; color: var(--ink); }
+.ticker { border-top: 1px solid var(--rule-soft); font-size: 0.82rem; background: #fbf9f3; }
+.ticker .wrap { display: flex; gap: 14px; align-items: center; padding-top: 7px; padding-bottom: 7px; white-space: nowrap; overflow: hidden; }
+.ticker a { text-decoration: none; overflow: hidden; text-overflow: ellipsis; }
+.ticker a:hover { color: var(--accent); }
+.ticker-label { font-family: var(--latin); font-weight: 600; letter-spacing: 0.15em; color: #fff; background: var(--accent); padding: 0 8px; font-size: 0.75rem; }
+.ticker-date { color: var(--muted); font-size: 0.78rem; }
+@media (max-width: 860px) {
+  .menu-btn { display: block; }
+  .mast-nav { display: none; position: fixed; inset: 0; top: 0; z-index: -1; flex-direction: column; justify-content: center; gap: 28px; background: var(--paper); font-family: var(--serif); font-size: 1.3rem; }
+  .menu-open .mast-nav { display: flex; }
+  .menu-open { overflow: hidden; }
+  .lang-switch { border: 0; padding: 0; font-size: 0.95rem; }
+}
 
 main { min-height: 50vh; }
 .sec-title { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 4px; }
@@ -176,4 +192,37 @@ footer.site nav a { text-decoration: none; color: var(--ink); }
   .mast-nav { gap: 4px 20px; font-size: 0.85rem; }
   .flip-track .card { flex-basis: 74vw; }
   .flip-ctrl { display: none; }
+}
+
+/* 記事リスト（番号つき） */
+.sec-head { border-bottom: 3px double var(--rule); padding-bottom: 12px; margin-bottom: 8px; }
+.alist-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+.alist-filter button { font: inherit; font-size: 0.85rem; background: transparent; border: 1px solid var(--rule-soft); border-radius: 999px; padding: 4px 14px; cursor: pointer; color: var(--ink); transition: all .2s; }
+.alist-filter button:hover { border-color: var(--ink); }
+.alist-filter button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.alist-items { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+.alist-item { border-bottom: 1px solid var(--rule-soft); }
+.alist-item a { display: grid; grid-template-columns: 34px 180px 1fr; gap: 18px; padding: 26px 0; text-decoration: none; align-items: start; }
+.alist-no { font-family: var(--latin); font-size: 1.6rem; font-weight: 600; color: var(--accent); line-height: 1; }
+.alist-photo { overflow: hidden; }
+.alist-photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; transition: transform .8s ease; }
+.alist-item a:hover .alist-photo img { transform: scale(1.05); }
+.alist-item a:hover h3 { color: var(--accent); }
+.alist-meta { display: flex; gap: 12px; font-size: 0.75rem; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.05em; }
+.alist-meta .tag { color: var(--accent); }
+.alist-body h3 { font-size: 1.1rem; line-height: 1.55; margin: 0 0 6px; transition: color .2s; }
+.alist-dek { font-size: 0.84rem; color: var(--muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.alist-foot { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin: 10px 0 0; letter-spacing: 0.05em; }
+.alist-foot .read { font-family: var(--latin); font-weight: 600; letter-spacing: 0.15em; color: var(--ink); }
+.alist-more { display: block; margin: 36px auto 0; font: inherit; letter-spacing: 0.2em; background: transparent; border: 1px solid var(--ink); padding: 12px 48px; cursor: pointer; color: var(--ink); }
+.alist-more:hover { background: var(--ink); color: var(--paper); }
+.alist-more[hidden] { display: none; }
+@media (max-width: 960px) {
+  .alist-items { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .alist-item a { grid-template-columns: 26px 110px 1fr; gap: 12px; padding: 20px 0; }
+  .alist-no { font-size: 1.2rem; }
+  .alist-dek { display: none; }
+  .alist-foot .read { display: none; }
 }

@@ -2,9 +2,9 @@
 title: "(Sample) To a small beach not on the map"
 dek: "Past the road where tour buses rush by lies a beach only locals know. A sample of an article introducing places like this."
 category: places
-cover: ../../../assets/photos/sample-sea.jpg
-coverAlt: Sample photo
-coverCaption: 'Photo: kanaha (sample)'
+cover: ../../../assets/photos/reef.jpg
+coverAlt: Okinawan landscape (photo by kanaha)
+coverCaption: "Photo: kanaha"
 region: 本島北部
 featured: true
 location: { lat: 26.69, lng: 127.93 }

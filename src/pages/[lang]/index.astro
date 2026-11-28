@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import FlipRow from '../../components/FlipRow.astro';
+import ArticleList from '../../components/ArticleList.astro';
 import { ui, categories, categoryIds, url, langPaths, formatDate, type Lang } from '../../i18n/ui';
 import { getArticles, getStories, slugOf } from '../../i18n/stories';
 export const getStaticPaths = langPaths;
@@ -61,25 +62,12 @@ const mixed = [...articles.filter((a) => !covers.includes(a)), ...stories].sort(
     </div>
   </section>
 
-  <section class="wrap sections reveal">
-    <p class="kicker">ARTICLES</p>
-    <h2 class="sec-title">{t.nav.read}</h2>
-    <div class="paper-cols">
-      {categoryIds.map((c) => {
-        const list = articles.filter((a) => a.data.category === c);
-        return (
-          <div class="paper-col">
-            <p class="kicker">{categories[c][lang].label}</p>
-            <h3><a href={url(lang, `category/${c}`)}>{categories[c][lang].name}</a></h3>
-            <p class="col-desc">{categories[c][lang].description}</p>
-            <ul>
-              {list.slice(0, 3).map((a) => <li><a href={url(lang, `articles/${slugOf(a)}`)}>{a.data.title}</a></li>)}
-              {list.length === 0 && <li class="muted">{t.none}</li>}
-            </ul>
-          </div>
-        );
-      })}
+  <section class="wrap sections reveal" id="articles">
+    <div class="sec-head">
+      <p class="kicker">ARTICLES</p>
+      <h2 class="sec-title">{t.nav.read}</h2>
     </div>
+    <ArticleList lang={lang} articles={articles} />
   </section>
 </Base>
 

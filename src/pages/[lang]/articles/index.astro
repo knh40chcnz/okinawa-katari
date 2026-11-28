@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import Card from '../../../components/Card.astro';
+import ArticleList from '../../../components/ArticleList.astro';
 import { ui, categories, categoryIds, url, langPaths, type Lang } from '../../../i18n/ui';
 import { getArticles } from '../../../i18n/stories';
 export const getStaticPaths = langPaths;
@@ -12,12 +12,8 @@ const articles = await getArticles(lang);
   <section class="wrap page-head">
     <p class="kicker">READ</p>
     <h1>{t.nav.read}</h1>
-    <nav class="cat-tabs">
-      {categoryIds.map((c) => <a href={url(lang, `category/${c}`)}>{categories[c][lang].name}</a>)}
-    </nav>
   </section>
-  <section class="wrap grid">
-    {articles.map((a) => <Card lang={lang} entry={a} />)}
-    {articles.length === 0 && <p class="muted">{t.none}</p>}
+  <section class="wrap sections">
+    <ArticleList lang={lang} articles={articles} initial={12} />
   </section>
 </Base>

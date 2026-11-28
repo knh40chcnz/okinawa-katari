@@ -2,9 +2,9 @@
 title: "(Sample) What to eat at the morning market"
 dek: "How to enjoy the market before the tourists arrive. A sample food article."
 category: food
-cover: ../../../assets/photos/sample-street.jpg
-coverAlt: Sample photo
-coverCaption: 'Photo: kanaha (sample)'
+cover: ../../../assets/photos/field.jpg
+coverAlt: Okinawan landscape (photo by kanaha)
+coverCaption: "Photo: kanaha"
 region: 那覇
 featured: true
 translatedByAI: true

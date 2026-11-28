@@ -2,9 +2,9 @@
 title: "（見本）地図にない小さな浜へ"
 dek: "観光バスが通り過ぎる道の先に、地元の人だけが知っている浜がある。そんな場所を紹介する記事の見本です。"
 category: places
-cover: ../../../assets/photos/sample-sea.jpg
-coverAlt: 見本の写真
-coverCaption: 写真：kanaha（見本）
+cover: ../../../assets/photos/reef.jpg
+coverAlt: 沖縄の風景（kanaha 撮影）
+coverCaption: "写真：kanaha"
 region: 本島北部
 featured: true
 location: { lat: 26.69, lng: 127.93 }

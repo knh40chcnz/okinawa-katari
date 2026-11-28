@@ -1,0 +1,59 @@
+---
+// 新聞の記事一覧のような、番号つきのリスト。カテゴリで絞り込み、「もっとみる」で続きを表示。
+import { Image } from 'astro:assets';
+import { categories, categoryIds, ui, url, formatDate, type Lang } from '../i18n/ui';
+import { slugOf, type Article } from '../i18n/stories';
+interface Props { lang: Lang; articles: Article[]; initial?: number; filter?: boolean }
+const { lang, articles, initial = 6, filter = true } = Astro.props;
+const t = ui[lang];
+const total = articles.length;
+---
+<div class="alist" data-alist data-initial={initial}>
+  {filter && (
+    <div class="alist-filter" role="group">
+      <button type="button" class="on" data-cat="all">{lang === 'ja' ? 'すべて' : 'All'}</button>
+      {categoryIds.map((c) => <button type="button" data-cat={c}>#{categories[c][lang].name}</button>)}
+    </div>
+  )}
+  <ol class="alist-items">
+    {articles.map((a, i) => (
+      <li class="alist-item" data-cat={a.data.category}>
+        <a href={url(lang, `articles/${slugOf(a)}`)}>
+          <span class="alist-no">{String(total - i).padStart(2, '0')}</span>
+          <div class="alist-photo"><Image src={a.data.cover} alt={a.data.coverAlt} widths={[400, 640]} sizes="(max-width: 600px) 40vw, 260px" /></div>
+          <div class="alist-body">
+            <p class="alist-meta"><span class="tag">#{categories[a.data.category][lang].name}</span><span>{formatDate(a.data.published, lang)}</span></p>
+            <h3>{a.data.title}</h3>
+            <p class="alist-dek">{a.data.dek}</p>
+            <p class="alist-foot"><span>{t.byline} {a.data.author}</span><span class="read">READ MORE →</span></p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ol>
+  <button type="button" class="alist-more">{lang === 'ja' ? 'もっとみる' : 'Show more'}</button>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-alist]').forEach((box) => {
+    const items = [...box.querySelectorAll<HTMLElement>('.alist-item')];
+    const more = box.querySelector<HTMLButtonElement>('.alist-more')!;
+    let limit = Number(box.dataset.initial || 6);
+    let cat = 'all';
+    const render = () => {
+      const match = items.filter((li) => cat === 'all' || li.dataset.cat === cat);
+      items.forEach((li) => (li.hidden = true));
+      match.slice(0, limit).forEach((li) => (li.hidden = false));
+      more.hidden = match.length <= limit;
+    };
+    box.querySelectorAll<HTMLButtonElement>('.alist-filter button').forEach((b) =>
+      b.addEventListener('click', () => {
+        cat = b.dataset.cat!;
+        limit = Number(box.dataset.initial || 6);
+        box.querySelectorAll('.alist-filter button').forEach((x) => x.classList.toggle('on', x === b));
+        render();
+      }),
+    );
+    more.addEventListener('click', () => { limit += 6; render(); });
+    render();
+  });
+</script>

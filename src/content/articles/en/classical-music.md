@@ -2,9 +2,9 @@
 title: "(Sample) A first listen to Ryukyuan classical music"
 dek: "A little different from sanshin at the izakaya: an introduction to music that has carried on since the kingdom era."
 category: music
-cover: ../../../assets/photos/sample-sanshin.jpg
-coverAlt: Sample photo
-coverCaption: 'Photo: kanaha (sample)'
+cover: ../../../assets/photos/stone-path.jpg
+coverAlt: Okinawan landscape (photo by kanaha)
+coverCaption: "Photo: kanaha"
 region: 那覇
 featured: true
 translatedByAI: true

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { languages, langs, ui, url, formatDate, type Lang } from '../i18n/ui';
+import { getArticles, getStories, slugOf } from '../i18n/stories';
 
 interface Props {
   lang: Lang;
@@ -13,7 +14,9 @@ const t = ui[lang];
 const pageTitle = title ? `${title} | ${t.siteName}` : `${t.siteName} — ${t.tagline}`;
 const rest = Astro.url.pathname.split('/').slice(2).join('/');
 const altHref = (l: Lang) => alternates?.[l] ?? `/${l}/${rest}`;
-const today = formatDate(new Date(), lang);
+const all = [...(await getArticles(lang)), ...(await getStories(lang))].sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+const latest = all[0];
+const latestHref = latest && url(lang, `${latest.collection === 'stories' ? 'voices' : 'articles'}/${slugOf(latest)}`);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -31,24 +34,27 @@ const today = formatDate(new Date(), lang);
   </head>
   <body>
     <header class="masthead">
-      <div class="wrap">
-        <div class="mast-top">
-          <span>{today}</span>
-          <span class="lang-switch">
-            {langs.map((l) => (l === lang ? <b>{languages[l]}</b> : <a href={altHref(l)}>{languages[l]}</a>))}
-          </span>
-        </div>
+      <div class="wrap mast-row">
         <a class="logo" href={url(lang)}>
           <span class="logo-main">{t.siteName}</span>
           <span class="logo-sub">{t.siteNameSub}</span>
         </a>
-        <nav class="mast-nav">
+        <nav class="mast-nav" id="site-nav">
           <a href={url(lang, 'voices')}>{t.nav.voices}</a>
           <a href={url(lang, 'articles')}>{t.nav.read}</a>
           <a href={url(lang, 'places')}>{t.nav.places}</a>
           <a href={url(lang, 'about')}>{t.nav.about}</a>
+          <span class="lang-switch">
+            {langs.map((l) => (l === lang ? <b>{languages[l]}</b> : <a href={altHref(l)}>{languages[l]}</a>))}
+          </span>
         </nav>
+        <button type="button" class="menu-btn" aria-controls="site-nav" aria-expanded="false">MENU</button>
       </div>
+      {latest && (
+        <div class="ticker">
+          <div class="wrap"><span class="ticker-label">NEW</span><span class="ticker-date">{formatDate(latest.data.published, lang)}</span><a href={latestHref}>{latest.data.title}</a></div>
+        </div>
+      )}
     </header>
     <main>
       <slot />
@@ -66,6 +72,12 @@ const today = formatDate(new Date(), lang);
       </div>
     </footer>
     <script>
+      const btn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
+      btn.addEventListener('click', () => {
+        const open = document.body.classList.toggle('menu-open');
+        btn.setAttribute('aria-expanded', String(open));
+        btn.textContent = open ? 'CLOSE' : 'MENU';
+      });
       // 画面に入った要素をふわっと表示する（控えめに）
       const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { rootMargin: '0px 0px -8% 0px' });
       document.querySelectorAll('.reveal').forEach((el) => io.observe(el));

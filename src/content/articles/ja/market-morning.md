@@ -2,9 +2,9 @@
 title: "（見本）朝の市場で食べるもの"
 dek: "観光客がまだいない時間の市場の楽しみ方。食の記事の見本です。"
 category: food
-cover: ../../../assets/photos/sample-street.jpg
-coverAlt: 見本の写真
-coverCaption: 写真：kanaha（見本）
+cover: ../../../assets/photos/field.jpg
+coverAlt: 沖縄の風景（kanaha 撮影）
+coverCaption: "写真：kanaha"
 region: 那覇
 featured: true
 sample: true

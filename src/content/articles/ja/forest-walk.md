@@ -2,9 +2,9 @@
 title: "（見本）森の音を聞きに行く"
 dek: "やんばるの森を歩くときに、ガイドが教えてくれる見方。自然の記事の見本です。"
 category: nature
-cover: ../../../assets/photos/sample-forest.jpg
-coverAlt: 見本の写真
-coverCaption: 写真：kanaha（見本）
+cover: ../../../assets/photos/waterfall.jpg
+coverAlt: 沖縄の風景（kanaha 撮影）
+coverCaption: "写真：kanaha"
 region: 本島北部
 featured: false
 sample: true

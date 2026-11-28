@@ -2,9 +2,9 @@
 title: "（見本）はじめての琉球古典音楽"
 dek: "居酒屋の三線ライブとは少し違う、王朝の時代から続く音楽の入口。軽く読める音楽の記事の見本です。"
 category: music
-cover: ../../../assets/photos/sample-sanshin.jpg
-coverAlt: 見本の写真
-coverCaption: 写真：kanaha（見本）
+cover: ../../../assets/photos/stone-path.jpg
+coverAlt: 沖縄の風景（kanaha 撮影）
+coverCaption: "写真：kanaha"
 region: 那覇
 featured: true
 sample: true

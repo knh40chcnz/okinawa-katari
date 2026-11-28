@@ -2,8 +2,8 @@
 title: "（見本）海は、畑と同じさ"
 summary: "海の恵みと暮らしについて、おじいから聞いた話の見本です。本物の語りに差し替えます。"
 category: nature
-cover: ../../../assets/photos/sample-elder.jpg
-coverAlt: 見本の写真
+cover: ../../../assets/photos/sunset-reflection.jpg
+coverAlt: 沖縄の風景（kanaha 撮影）
 region: 本部町
 narrator: kanaha（本部町で聞いた話）
 source: 本部町の80代のおじい
